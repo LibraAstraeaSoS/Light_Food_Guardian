@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="camera-container">
+    <camera
+      device-position="{{devicePosition}}"
+      flash="{{flash}}"
+      binderror="cameraError"
+      class="camera"
+      resolution="high"
+    >
+      <cover-view class="frame">
+        <cover-view class="frame-corner top-left"></cover-view>
+        <cover-view class="frame-corner top-right"></cover-view>
+        <cover-view class="frame-corner bottom-left"></cover-view>
+        <cover-view class="frame-corner bottom-right"></cover-view>
+      </cover-view>
+    </camera>
+  </view>
+
+  <view class="controls">
+    <view class="control-btn" bindtap="toggleFlash">
+      <text class="icon">{{flash === 'off' ? '💡' : flash === 'on' ? '🔆' : '⚡'}}</text>
+      <text class="label">{{flash === 'off' ? '闪光灯' : flash === 'on' ? '常亮' : '自动'}}</text>
+    </view>
+
+    <view class="capture-btn" bindtap="takePhoto">
+      <view class="capture-inner"></view>
+    </view>
+
+    <view class="control-btn" bindtap="switchCamera">
+      <text class="icon">🔄</text>
+      <text class="label">翻转</text>
+    </view>
+  </view>
+
+  <view class="tip-text">
+    <text>将食物放入取景框内</text>
+  </view>
+
+  <view class="gallery-btn" bindtap="chooseFromAlbum">
+    <text>从相册选择</text>
+  </view>
+
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">识别中...</text>
+    </view>
+  </view>
+</view>

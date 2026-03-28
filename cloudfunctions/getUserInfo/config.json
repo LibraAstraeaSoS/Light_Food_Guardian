@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "openapi": ["wxacode.get"]
+  },
+  "permissions": {
+    "openapi": []
+  },
+  "trigger": {
+    "type": "timer",
+    "config": "0 0 8 * * *"
+  },
+  "envVariables": {
+    "TENCENT_SECRET_ID": "YOUR_SECRET_ID",
+    "TENCENT_SECRET_KEY": "YOUR_SECRET_KEY",
+    "MOGU_APP_KEY": "YOUR_MOGU_APP_KEY"
+  },
+  "runtime": "Nodejs10.15"
+}

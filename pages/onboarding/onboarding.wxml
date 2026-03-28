@@ -1,0 +1,128 @@
+<view class="container">
+  <view class="header-section">
+    <text class="app-name">轻食守护</text>
+    <text class="app-slogan">智能饮食管理，轻松达成目标</text>
+  </view>
+
+  <view class="form-section">
+    <view class="form-title">请填写您的基本信息</view>
+
+    <view class="form-group">
+      <text class="form-label">性别</text>
+      <view class="radio-group">
+        <view class="radio-item {{gender === 'male' ? 'selected' : ''}}" bindtap="selectGender" data-gender="male">
+          <text class="radio-icon">♂</text>
+          <text class="radio-text">男</text>
+        </view>
+        <view class="radio-item {{gender === 'female' ? 'selected' : ''}}" bindtap="selectGender" data-gender="female">
+          <text class="radio-icon">♀</text>
+          <text class="radio-text">女</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">年龄</text>
+      <view class="input-row">
+        <input
+          class="form-input"
+          type="number"
+          placeholder="请输入年龄"
+          value="{{age}}"
+          bindinput="onAgeInput"
+        />
+        <text class="input-suffix">岁</text>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">身高</text>
+      <view class="input-row">
+        <input
+          class="form-input"
+          type="digit"
+          placeholder="请输入身高"
+          value="{{height}}"
+          bindinput="onHeightInput"
+        />
+        <text class="input-suffix">cm</text>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">当前体重</text>
+      <view class="input-row">
+        <input
+          class="form-input"
+          type="digit"
+          placeholder="请输入体重"
+          value="{{currentWeight}}"
+          bindinput="onCurrentWeightInput"
+        />
+        <text class="input-suffix">kg</text>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">目标体重</text>
+      <view class="input-row">
+        <input
+          class="form-input"
+          type="digit"
+          placeholder="请输入目标体重"
+          value="{{targetWeight}}"
+          bindinput="onTargetWeightInput"
+        />
+        <text class="input-suffix">kg</text>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">活动水平</text>
+      <view class="option-grid">
+        <view class="option-item {{activityLevel === 'sedentary' ? 'selected' : ''}}" bindtap="selectActivity" data-level="sedentary">
+          <text class="option-icon">🛋️</text>
+          <text class="option-text">久坐</text>
+          <text class="option-desc">很少运动</text>
+        </view>
+        <view class="option-item {{activityLevel === 'light' ? 'selected' : ''}}" bindtap="selectActivity" data-level="light">
+          <text class="option-icon">🚶</text>
+          <text class="option-text">轻度</text>
+          <text class="option-desc">偶尔运动</text>
+        </view>
+        <view class="option-item {{activityLevel === 'moderate' ? 'selected' : ''}}" bindtap="selectActivity" data-level="moderate">
+          <text class="option-icon">🏃</text>
+          <text class="option-text">中度</text>
+          <text class="option-desc">经常运动</text>
+        </view>
+        <view class="option-item {{activityLevel === 'high' ? 'selected' : ''}}" bindtap="selectActivity" data-level="high">
+          <text class="option-icon">💪</text>
+          <text class="option-text">高度</text>
+          <text class="option-desc">每天运动</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">减重速度</text>
+      <view class="speed-options">
+        <view class="speed-item {{weightLossSpeed === 'gentle' ? 'selected' : ''}}" bindtap="selectSpeed" data-speed="gentle">
+          <text class="speed-name">温和</text>
+          <text class="speed-desc">-300kcal/天</text>
+        </view>
+        <view class="speed-item {{weightLossSpeed === 'standard' ? 'selected' : ''}}" bindtap="selectSpeed" data-speed="standard">
+          <text class="speed-name">标准</text>
+          <text class="speed-desc">-500kcal/天</text>
+        </view>
+        <view class="speed-item {{weightLossSpeed === 'aggressive' ? 'selected' : ''}}" bindtap="selectSpeed" data-speed="aggressive">
+          <text class="speed-name">激进</text>
+          <text class="speed-desc">-800kcal/天</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-submit" bindtap="submitForm">
+      <text>开始管理</text>
+    </button>
+  </view>
+</view>

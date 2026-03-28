@@ -1,0 +1,73 @@
+<view class="container">
+  <view class="result-card">
+    <view class="food-header">
+      <text class="food-name-label">识别结果</text>
+      <input class="food-name-input" value="{{foodName}}" bindinput="onFoodNameChange" placeholder="请输入食物名称" />
+      <text class="confidence-tag" wx:if="{{confidence}}">置信度 {{confidence}}%</text>
+    </view>
+
+    <view class="image-preview" wx:if="{{imageUrl}}">
+      <image src="{{imageUrl}}" mode="aspectFill" class="preview-img"></image>
+    </view>
+
+    <view class="suggestion-section" wx:if="{{suggestedFoods.length > 0}}">
+      <text class="section-label">选择食物（点击选择）</text>
+      <view class="food-chips">
+        <view
+          class="food-chip {{selectedFoodIndex === index ? 'selected' : ''}}"
+          wx:for="{{suggestedFoods}}"
+          wx:key="index"
+          bindtap="selectFood"
+          data-index="{{index}}"
+        >
+          <text class="chip-name">{{item.name}}</text>
+          <text class="chip-calories">{{item.caloriesPerHundred}}kcal/100g</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="weight-section">
+      <view class="weight-header">
+        <text class="section-label">设置重量</text>
+        <text class="weight-value">{{weight}}g</text>
+      </view>
+      <slider
+        min="10"
+        max="500"
+        step="10"
+        value="{{weight}}"
+        bindchange="onWeightChange"
+        activeColor="#4CAF50"
+        class="weight-slider"
+      />
+      <view class="weight-marks">
+        <text>10g</text>
+        <text>250g</text>
+        <text>500g</text>
+      </view>
+    </view>
+
+    <view class="calories-display">
+      <view class="calories-main">
+        <text class="calories-num">{{calculatedCalories}}</text>
+        <text class="calories-unit">kcal</text>
+      </view>
+      <view class="budget-percent">
+        <text>占今日预算 {{budgetPercent}}%</text>
+      </view>
+    </view>
+
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{budgetPercent}}%"></view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn-record" bindtap="recordMeal">
+      <text>记录</text>
+    </button>
+    <button class="btn-retry" bindtap="retry">
+      <text>重新拍照</text>
+    </button>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-nav-bar">
+    <text class="nav-title">轻食守护</text>
+  </view>
+  
+  <view class="header">
+    <view class="greeting">今日剩余热量</view>
+    <view class="progress-ring">
+      <canvas canvas-id="progressCanvas" class="progress-canvas"></canvas>
+      <view class="progress-center">
+        <text class="remaining-calories">{{remainingCalories}}</text>
+        <text class="unit">kcal</text>
+      </view>
+    </view>
+    <view class="budget-info">
+      <text class="percent-text">{{percentUsed}}% 已使用</text>
+      <text class="budget-text">预算 {{dailyBudget}} kcal</text>
+    </view>
+  </view>
+
+  <view class="meal-section">
+    <view class="section-header">
+      <text class="section-title">今日饮食记录</text>
+      <text class="record-count">共 {{recordCount}} 条</text>
+    </view>
+
+    <scroll-view class="meal-list" scroll-y enhanced show-scrollbar="{{false}}" style="max-height: 400rpx;">
+      <view class="meal-item" wx:for="{{todayRecords}}" wx:key="index">
+        <view class="meal-info">
+          <text class="food-name">{{item.foodName}} <text class="meal-detail">{{item.weight}}{{item.unit}}</text></text>
+        </view>
+        <view class="meal-calories">
+          <text class="calories-num">{{item.calories}} <text class="calories-unit">kcal</text></text>
+        </view>
+      </view>
+      
+      <view class="empty-tip" wx:if="{{todayRecords.length === 0}}">
+        <text>暂无饮食记录</text>
+        <text class="sub-tip">点击下方按钮开始记录</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="bottom-actions">
+    <button class="btn-camera" bindtap="goToCamera">
+      <text class="btn-icon">📷</text>
+      <text>拍食物</text>
+    </button>
+  </view>
+
+  <view class="recommend-tip" wx:if="{{showRecommend}}" bindtap="goToRecommend">
+    <text class="recommend-icon">✨</text>
+    <text>帮我推荐</text>
+  </view>
+</view>

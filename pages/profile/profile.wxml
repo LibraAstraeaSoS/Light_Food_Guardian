@@ -1,0 +1,94 @@
+<view class="container">
+  <view class="profile-header">
+    <view class="user-info">
+      <view class="avatar">
+        <text class="avatar-text">{{avatarText}}</text>
+      </view>
+      <view class="user-details">
+        <text class="user-name">{{userName}}</text>
+        <text class="user-slogan">健康饮食，轻松生活</text>
+      </view>
+    </view>
+
+    <view class="stats-cards">
+      <view class="stat-card">
+        <text class="stat-num">{{currentWeight}}</text>
+        <text class="stat-label">当前体重(kg)</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{targetWeight}}</text>
+        <text class="stat-label">目标体重(kg)</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{dailyBudget}}</text>
+        <text class="stat-label">每日预算(kcal)</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">记录统计</view>
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-value">{{totalDays}}</text>
+        <text class="stat-name">累计天数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{streakDays}}</text>
+        <text class="stat-name">连续天数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{avgCalories}}</text>
+        <text class="stat-name">日均摄入</text>
+      </view>
+    </view>
+
+    <view class="badges" wx:if="{{streakDays >= 3}}">
+      <view class="badge" wx:if="{{streakDays >= 3}}">
+        <text class="badge-icon">🏆</text>
+        <text class="badge-text">3天连续</text>
+      </view>
+      <view class="badge" wx:if="{{streakDays >= 7}}">
+        <text class="badge-icon">⭐</text>
+        <text class="badge-text">7天连续</text>
+      </view>
+      <view class="badge" wx:if="{{streakDays >= 21}}">
+        <text class="badge-icon">🌟</text>
+        <text class="badge-text">21天连续</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">本周摄入趋势</view>
+    <canvas canvas-id="weekChart" class="week-chart"></canvas>
+  </view>
+
+  <view class="section">
+    <view class="menu-item" bindtap="viewWeeklyReport">
+      <text class="menu-icon">📊</text>
+      <text class="menu-text">查看周报</text>
+      <text class="menu-arrow">></text>
+    </view>
+
+    <view class="menu-item" bindtap="goToReminder">
+      <text class="menu-icon">⏰</text>
+      <text class="menu-text">提醒设置</text>
+      <text class="menu-arrow">></text>
+    </view>
+
+    <view class="menu-item" bindtap="goToGroup">
+      <text class="menu-icon">👥</text>
+      <text class="menu-text">减重小组</text>
+      <text class="menu-arrow">></text>
+    </view>
+
+    <view class="menu-item" bindtap="shareToFriend">
+      <text class="menu-icon">📤</text>
+      <text class="menu-text">分享给好友</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+</view>

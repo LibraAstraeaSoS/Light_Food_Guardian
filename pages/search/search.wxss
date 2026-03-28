@@ -1,0 +1,312 @@
+.container {
+  min-height: 100vh;
+  background-color: #F8FAF0;
+  padding: 32rpx 24rpx;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* 数字专用字体 */
+.number-font {
+  font-family: 'DIN', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: bold;
+}
+
+/* 顶部搜索区 */
+.search-section {
+  margin-bottom: 40rpx;
+}
+
+.search-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+  margin-bottom: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.search-icon {
+  font-size: 32rpx;
+  color: #999999;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+  height: 60rpx;
+  line-height: 60rpx;
+}
+
+.voice-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #F5F5F5;
+  border-radius: 50%;
+  font-size: 32rpx;
+}
+
+.search-tip {
+  font-size: 24rpx;
+  color: #999999;
+  text-align: center;
+}
+
+/* 通用标题样式 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+/* 快速记录区 */
+.quick-record-section {
+  margin-bottom: 40rpx;
+}
+
+.quick-scroll {
+  white-space: nowrap;
+  padding-bottom: 16rpx;
+}
+
+.quick-card {
+  display: inline-block;
+  width: 180rpx;
+  height: 120rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  padding: 16rpx;
+  margin-right: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.quick-card:hover {
+  opacity: 0.8;
+}
+
+.food-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.food-unit {
+  font-size: 24rpx;
+  color: #666666;
+  margin-left: 8rpx;
+}
+
+.food-calories {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #2E7D32;
+  display: block;
+  font-family: 'DIN', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 分类入口区 */
+.category-section {
+  margin-bottom: 40rpx;
+}
+
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.category-item {
+  width: 31%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0;
+}
+
+.category-icon {
+  width: 120rpx;
+  height: 120rpx;
+  background: #F5F5F5;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 60rpx;
+  margin-bottom: 12rpx;
+}
+
+.category-name {
+  font-size: 24rpx;
+  color: #333333;
+}
+
+/* 为你推荐区 */
+.recommend-section {
+  margin-bottom: 40rpx;
+}
+
+.recommend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.recommend-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.recommend-item:hover {
+  opacity: 0.8;
+}
+
+.recommend-info {
+  flex: 1;
+}
+
+.recommend-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.recommend-desc {
+  font-size: 20rpx;
+  color: #FF0000;
+  margin-left: 12rpx;
+}
+
+.recommend-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.recommend-calories {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #2E7D32;
+  font-family: 'DIN', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.add-btn {
+  width: 56rpx;
+  height: 56rpx;
+  background: #2E7D32;
+  color: #FFFFFF;
+  border-radius: 60rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 36rpx;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+/* 最近常吃区 */
+.frequent-section {
+  margin-bottom: 40rpx;
+}
+
+.frequent-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.frequent-item {
+  width: 48%;
+  background: #F5F5F5;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.frequent-item:hover {
+  opacity: 0.8;
+}
+
+.frequent-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.frequent-calories {
+  font-size: 28rpx;
+  color: #666666;
+  display: block;
+  font-family: 'DIN', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 响应式调整 */
+@media (max-width: 375px) {
+  .quick-card {
+    width: 180rpx;
+    height: 120rpx;
+  }
+  
+  .category-item {
+    width: 30%;
+  }
+  
+  .category-icon {
+    width: 100rpx;
+    height: 100rpx;
+    font-size: 50rpx;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quick-card, .recommend-item, .frequent-item {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.quick-card:nth-child(2) { animation-delay: 0.1s; }
+.quick-card:nth-child(3) { animation-delay: 0.2s; }
+.quick-card:nth-child(4) { animation-delay: 0.3s; }
+
+.recommend-item:nth-child(2) { animation-delay: 0.1s; }
+.recommend-item:nth-child(3) { animation-delay: 0.2s; }
+
+.frequent-item:nth-child(2) { animation-delay: 0.1s; }
+.frequent-item:nth-child(3) { animation-delay: 0.2s; }
+.frequent-item:nth-child(4) { animation-delay: 0.3s; }
+.frequent-item:nth-child(5) { animation-delay: 0.4s; }
+.frequent-item:nth-child(6) { animation-delay: 0.5s; }

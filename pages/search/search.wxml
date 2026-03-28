@@ -1,0 +1,70 @@
+<view class="container">
+  <!-- 顶部搜索区 -->
+  <view class="search-section">
+    <view class="search-card">
+      <view class="search-box">
+        <text class="search-icon">🔍</text>
+        <input
+          class="search-input"
+          value="{{searchKeyword}}"
+          placeholder="搜索食物名称，如'宫保鸡丁'"
+          bindinput="onSearchInput"
+          bindconfirm="onSearch"
+        />
+        <view class="voice-btn" bindtap="startVoiceSearch">
+          <text>🎤</text>
+        </view>
+      </view>
+    </view>
+    <text class="search-tip">今日已查 3 次，帮您精准记录</text>
+  </view>
+
+  <!-- 快速记录区 -->
+  <view class="quick-record-section">
+    <text class="section-title">快速记录</text>
+    <scroll-view class="quick-scroll" scroll-x>
+      <view class="quick-card" wx:for="{{quickFoods}}" wx:key="index" bindtap="handleQuickAdd" data-food="{{item}}">
+        <text class="food-name">{{item.name}} <text class="food-unit">{{item.unit}}</text></text>
+        <text class="food-calories">{{item.calories}}kcal</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 分类入口区 -->
+  <view class="category-section">
+    <text class="section-title">分类查找</text>
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="index" bindtap="handleCategoryTap" data-category="{{item}}">
+        <view class="category-icon">{{item.emoji}}</view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 为你推荐区 -->
+  <view class="recommend-section">
+    <text class="section-title">为你推荐</text>
+    <view class="recommend-list">
+      <view class="recommend-item" wx:for="{{recommendations}}" wx:key="index">
+        <view class="recommend-info">
+          <text class="recommend-name">{{item.name}} <text class="recommend-desc">{{item.desc}}</text></text>
+        </view>
+        <view class="recommend-right">
+          <text class="recommend-calories">{{item.calories}}kcal</text>
+          <view class="add-btn" bindtap="handleRecommendAdd" data-food="{{item}}">+</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近常吃区 -->
+  <view class="frequent-section">
+    <text class="section-title">最近常吃</text>
+    <view class="frequent-grid">
+      <view class="frequent-item" wx:for="{{frequentFoods}}" wx:key="index" bindtap="handleFrequentAdd" data-food="{{item}}">
+        <text class="frequent-name">{{item.name}}</text>
+        <text class="frequent-calories">{{item.avgCalories}}kcal</text>
+      </view>
+    </view>
+  </view>
+</view>

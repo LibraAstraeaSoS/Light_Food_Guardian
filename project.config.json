@@ -1,0 +1,61 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "轻食守护",
+  "description": "轻食守护小程序 - 智能饮食管理与热量追踪",
+  "appid": "wx0ee1e74633c6afc5",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "preloadBackgroundData": false,
+    "minified": true,
+    "newFeature": true,
+    "coverView": true,
+    "nodeModules": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "scopeDataCheck": false,
+    "uglifyFileName": false,
+    "checkInvalidKey": true,
+    "checkSiteMap": true,
+    "uploadWithSourceMap": true,
+    "compileHotReLoad": false,
+    "useMultiFrameRuntime": true,
+    "useApiHook": true,
+    "useProvider": true,
+    "bundle": false,
+    "showES6CompileOption": false,
+    "minifyWXSS": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "2.25.0",
+  "srcMiniprogramRoot": "./",
+  "cloudfunctionTemplateRoot": "./cloudfunctionTemplate",
+  "cloudfunctions": [
+    "cloudfunctions/calculateBudget",
+    "cloudfunctions/recognizeFood",
+    "cloudfunctions/recordMeal",
+    "cloudfunctions/searchFood",
+    "cloudfunctions/getRecommendations",
+    "cloudfunctions/getWeeklyReport",
+    "cloudfunctions/sendWeeklyReport",
+    "cloudfunctions/sendMealReminder",
+    "cloudfunctions/initFoods",
+    "cloudfunctions/getUserInfo",
+    "cloudfunctions/getTodayRecords",
+    "cloudfunctions/createGroup",
+    "cloudfunctions/joinGroup",
+    "cloudfunctions/getGroupInfo",
+    "cloudfunctions/getGroupLeaderboard"
+  ],
+  "env": {
+    "development": {
+      "cloudEnv": "cloud1-1gzvsf61c75cb0c9"
+    },
+    "production": {
+      "cloudEnv": "cloud1-1gzvsf61c75cb0c9"
+    }
+  }
+}

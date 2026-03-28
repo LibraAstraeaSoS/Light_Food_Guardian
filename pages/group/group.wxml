@@ -1,0 +1,81 @@
+<view class="container">
+  <view class="header">
+    <text class="title">减重小组</text>
+    <text class="subtitle">与伙伴一起，更容易坚持</text>
+  </view>
+
+  <view class="create-section">
+    <button class="btn-create" bindtap="showCreateModal">
+      <text class="btn-icon">+</text>
+      <text>创建小组</text>
+    </button>
+  </view>
+
+  <view class="join-section">
+    <view class="section-title">加入小组</view>
+    <view class="join-box">
+      <input
+        class="join-input"
+        placeholder="输入邀请码"
+        value="{{inviteCode}}"
+        bindinput="onInviteCodeInput"
+      />
+      <button class="btn-join" bindtap="joinByCode">加入</button>
+    </view>
+  </view>
+
+  <view class="my-groups">
+    <view class="section-title">我的小组</view>
+    <view class="group-list">
+      <view class="group-card" wx:for="{{myGroups}}" wx:key="id" bindtap="goToGroupDetail" data-id="{{item.id}}">
+        <view class="group-info">
+          <text class="group-name">{{item.name}}</text>
+          <text class="group-members">{{item.memberCount}} 位成员</text>
+        </view>
+        <text class="group-arrow">></text>
+      </view>
+
+      <view class="empty-tip" wx:if="{{myGroups.length === 0}}">
+        <text>暂未加入任何小组</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-mask" wx:if="{{showCreateModal}}" bindtap="hideCreateModal">
+    <view class="modal-content" catchtap="stopProp">
+      <view class="modal-header">
+        <text class="modal-title">创建小组</text>
+        <text class="modal-close" bindtap="hideCreateModal">✕</text>
+      </view>
+
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label">小组名称</text>
+          <input
+            class="form-input"
+            placeholder="输入小组名称"
+            value="{{newGroupName}}"
+            bindinput="onNewGroupName"
+          />
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">小组目标（选填）</text>
+          <input
+            class="form-input"
+            placeholder="如：一周打卡5次"
+            value="{{newGroupGoal}}"
+            bindinput="onNewGroupGoal"
+          />
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">公开小组</text>
+          <switch checked="{{newGroupPublic}}" bindchange="onPublicChange" color="#4CAF50" />
+        </view>
+
+        <button class="btn-confirm" bindtap="createGroup">创建</button>
+      </view>
+    </view>
+  </view>
+</view>

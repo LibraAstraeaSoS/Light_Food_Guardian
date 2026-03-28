@@ -1,0 +1,219 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+}
+
+.header-section {
+  padding: 80rpx 32rpx 60rpx;
+  text-align: center;
+  color: #fff;
+}
+
+.app-name {
+  display: block;
+  font-size: 56rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.app-slogan {
+  font-size: 28rpx;
+  opacity: 0.9;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.form-section {
+  background: #fff;
+  margin: 0 32rpx;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 48rpx 32rpx 100rpx;
+  min-height: 60vh;
+  transition: all 0.3s ease;
+}
+
+.form-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 48rpx;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  transition: all 0.3s ease;
+}
+
+.form-group {
+  margin-bottom: 40rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.radio-group {
+  display: flex;
+  gap: 24rpx;
+}
+
+.radio-item {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28rpx 0;
+  border: 2rpx solid #F5F5F5;
+  border-radius: 24rpx;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.radio-item.selected {
+  border-color: #2E7D32;
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+.radio-icon {
+  font-size: 40rpx;
+  margin-right: 12rpx;
+}
+
+.radio-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  border: 2rpx solid #F5F5F5;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  height: 96rpx;
+  transition: all 0.3s ease;
+}
+
+.input-row:focus-within {
+  border-color: #2E7D32;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 32rpx;
+  height: 100%;
+  font-family: 'DIN', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.input-suffix {
+  font-size: 28rpx;
+  color: #999;
+  margin-left: 12rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.option-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28rpx 20rpx;
+  border: 2rpx solid #F5F5F5;
+  border-radius: 24rpx;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.option-item.selected {
+  border-color: #2E7D32;
+  background: #E8F5E9;
+}
+
+.option-icon {
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+.option-text {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.option-item.selected .option-text {
+  color: #2E7D32;
+}
+
+.option-desc {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.speed-options {
+  display: flex;
+  gap: 16rpx;
+}
+
+.speed-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 16rpx;
+  border: 2rpx solid #F5F5F5;
+  border-radius: 24rpx;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.speed-item.selected {
+  border-color: #2E7D32;
+  background: #E8F5E9;
+}
+
+.speed-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.speed-item.selected .speed-name {
+  color: #2E7D32;
+}
+
+.speed-desc {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.btn-submit {
+  width: 100%;
+  background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: bold;
+  padding: 32rpx 0;
+  border-radius: 60rpx;
+  border: none;
+  margin-top: 40rpx;
+  transition: all 0.3s ease;
+}
+
+.btn-submit:active {
+  opacity: 0.9;
+}

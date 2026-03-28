@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="group-header">
+    <view class="group-title">
+      <text class="group-name">{{groupInfo.name}}</text>
+      <text class="invite-code">邀请码: {{groupInfo.inviteCode}}</text>
+    </view>
+    <view class="group-goal" wx:if="{{groupInfo.goal}}">
+      <text>目标: {{groupInfo.goal}}</text>
+    </view>
+  </view>
+
+  <view class="leaderboard-section">
+    <view class="section-title">本周打卡榜</view>
+
+    <view class="leaderboard-list">
+      <view class="leader-item" wx:for="{{leaderboard}}" wx:key="openId">
+        <view class="rank {{index < 3 ? 'rank-' + (index + 1) : ''}}">
+          <text wx:if="{{index >= 3}}">{{index + 1}}</text>
+          <text wx:if="{{index === 0}}">🥇</text>
+          <text wx:if="{{index === 1}}">🥈</text>
+          <text wx:if="{{index === 2}}">🥉</text>
+        </view>
+        <view class="member-info">
+          <text class="member-name">{{item.nickname}}</text>
+          <text class="member-role" wx:if="{{item.role === 'creator'}}">组长</text>
+        </view>
+        <view class="check-in">
+          <text class="check-days">{{item.checkInDays}}</text>
+          <text class="check-label">天</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="share-section" wx:if="{{groupInfo.isCreator}}">
+    <button class="btn-share" bindtap="shareInvite">
+      <text>分享邀请码</text>
+    </button>
+  </view>
+</view>

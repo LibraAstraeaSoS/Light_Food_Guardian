@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="header">
+    <text class="title">饮食推荐</text>
+    <text class="subtitle">根据您的剩余预算和当前时间为您推荐</text>
+  </view>
+
+  <view class="budget-info">
+    <text class="remaining-label">剩余预算</text>
+    <text class="remaining-value">{{remainingBudget}}</text>
+    <text class="remaining-unit">kcal</text>
+  </view>
+
+  <view class="time-slot">
+    <text class="slot-icon">{{timeSlotIcon}}</text>
+    <text class="slot-name">{{timeSlotName}}</text>
+    <text class="slot-range">推荐范围: {{suggestedRange.min}}-{{suggestedRange.max}} kcal</text>
+  </view>
+
+  <view class="recommendations">
+    <view class="recommend-title">为您推荐以下搭配</view>
+
+    <view class="recommend-list">
+      <view class="recommend-card" wx:for="{{recommendations}}" wx:key="index">
+        <view class="card-header">
+          <text class="card-title">搭配 {{index + 1}}</text>
+          <text class="card-calories">{{item.totalCalories}} kcal</text>
+        </view>
+
+        <view class="food-list">
+          <view class="food-item" wx:for="{{item.items}}" wx:for-item="food" wx:key="name">
+            <text class="food-name">{{food.name}}</text>
+            <text class="food-weight">{{food.weight}}{{food.unit}}</text>
+            <text class="food-cal">{{food.calories}} kcal</text>
+          </view>
+        </view>
+
+        <view class="card-footer">
+          <text class="budget-percent">占预算 {{item.budgetPercent}}%</text>
+          <button class="btn-record" bindtap="recordCombo" data-index="{{index}}">
+            记录
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-tip" wx:if="{{recommendations.length === 0}}">
+      <text>剩余预算不足，无法推荐</text>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+</view>
